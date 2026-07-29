@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRADING SUPPORT // LIVE CHAT</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="chat-app-container glass-box">
+        <!-- HEADER -->
+        <header class="chat-header">
+            <div class="brand-box">
+                <div class="avatar-icon">📈</div>
+                <div class="brand-info">
+                    <h2>TRADING SUPPORT DESK</h2>
+                    <span class="status-badge"><span class="pulse-dot"></span> ADMIN ONLINE • PRIVACY SECURED</span>
+                </div>
+            </div>
+            <button class="btn-subscribe" id="btn-subscribe">🔔 Alerts On</button>
+        </header>
+
+        <!-- NAME INITIALIZER MODAL -->
+        <div class="name-modal" id="name-modal">
+            <div class="modal-box glass-panel">
+                <div class="modal-icon">👤</div>
+                <h3>Welcome to Trading Support</h3>
+                <p>Please enter your name or nickname to start chatting directly with Admin. Your phone number is 100% private.</p>
+                <input type="text" id="user-name-input" placeholder="Enter your name (e.g. Ali, Trader_99)..." autocomplete="off">
+                <button id="btn-start-chat" class="btn-emerald">START LIVE CHAT</button>
+            </div>
+        </div>
+
+        <!-- MAIN CHAT MESSAGES BODY -->
+        <main class="chat-body" id="chat-body">
+            <div class="system-welcome">
+                <div class="welcome-badge">🔒 100% Private End-to-End Chat</div>
+                <p>Welcome! Ask any questions regarding VIP Trading Signals, Account Setup, or Broker Recommendations.</p>
+            </div>
+
+            <!-- FAQ CHIPS -->
+            <div class="faq-chips-container">
+                <button class="faq-chip" data-faq="What are the VIP Signal Group fees and plans?">💎 VIP Signal Fees</button>
+                <button class="faq-chip" data-faq="What is your recommended broker link?">📈 Best Broker Link</button>
+                <button class="faq-chip" data-faq="How do I join the VIP Channel?">🚀 Join VIP Group</button>
+            </div>
+
+            <div id="messages-list" class="messages-list">
+                <!-- Chat bubbles rendered dynamically -->
+            </div>
+
+            <!-- TYPING INDICATOR -->
+            <div id="typing-indicator" class="typing-indicator" style="display: none;">
+                <span>Admin is typing</span>
+                <div class="typing-dots">
+                    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+            </div>
+
+            <!-- VOICE RECORDING STATUS BAR -->
+            <div id="recording-bar" class="recording-bar" style="display: none;">
+                <span class="rec-dot">🔴</span>
+                <span>Recording Voice Note... <strong id="rec-timer">00:00</strong></span>
+                <button id="btn-stop-rec" class="btn-stop-rec">SEND VOICE</button>
+                <button id="btn-cancel-rec" class="btn-cancel-rec">&times;</button>
+            </div>
+        </main>
+
+        <!-- CHAT INPUT FOOTER -->
+        <footer class="chat-footer">
+            <div class="input-row">
+                <!-- Hidden File Input for Image Upload -->
+                <input type="file" id="file-input" accept="image/*" style="display: none;">
+                
+                <button id="btn-attach-image" class="btn-icon-input" title="Attach Payment / Chart Image">📷</button>
+                <button id="btn-record-voice" class="btn-icon-input" title="Record Voice Note">🎤</button>
+                
+                <input type="text" id="message-input" placeholder="Type message or attach image/voice..." disabled autocomplete="off">
+                <button id="btn-send" class="btn-send" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

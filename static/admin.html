@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMIN DESK // TRADING SUPPORT PRO ULTRA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin-body">
+    <div class="admin-app-container">
+        <!-- TOP ADMIN HEADER -->
+        <header class="admin-header">
+            <div class="admin-brand">
+                <span class="admin-logo">⚡</span>
+                <div>
+                    <h2>ADMIN DESK PRO ULTRA</h2>
+                    <span class="sub" id="admin-status">LIVE INBOX • MEDIA & VOICE READY</span>
+                </div>
+            </div>
+
+            <div class="admin-actions">
+                <button id="btn-toggle-autobot" class="btn-bot-active">🤖 AUTO-BOT: ON</button>
+                <button id="btn-open-broadcast" class="btn-gold">📢 MASS BROADCAST</button>
+                <button id="btn-sound-toggle" class="btn-icon-toggle">🔊 SOUND: ON</button>
+            </div>
+        </header>
+
+        <!-- ADMIN WORKSPACE GRID -->
+        <main class="admin-workspace">
+            <!-- SIDEBAR: INBOX CONVERSATION SESSIONS -->
+            <aside class="inbox-sidebar" id="inbox-sidebar">
+                <div class="inbox-header">
+                    <h3>SUBSCRIBER INBOX</h3>
+                    <span class="inbox-badge" id="unread-total-badge">0 UNREAD</span>
+                </div>
+                <div class="sessions-list" id="sessions-list">
+                    <div class="empty-state">Loading subscriber chats...</div>
+                </div>
+            </aside>
+
+            <!-- CONVERSATION DESK STAGE -->
+            <section class="conversation-stage" id="conversation-stage">
+                <!-- ACTIVE CONVERSATION HEADER -->
+                <div class="active-conv-header" id="conv-header">
+                    <button id="btn-back-to-inbox" class="btn-back-mobile">← Back to Inbox</button>
+                    <div class="conv-user-info">
+                        <span class="conv-user-avatar">👤</span>
+                        <div>
+                            <h3 id="active-user-name">Select a conversation</h3>
+                            <span class="conv-status-text" id="active-user-id">No chat selected</span>
+                        </div>
+                    </div>
+                    <div class="conv-actions" style="margin-left: auto; display: flex; gap: 8px;">
+                        <button id="btn-export-log" class="btn-secondary-sm" style="display: none;">📥 Export Log</button>
+                        <button id="btn-block-user" class="btn-warning-sm" style="display: none;">🚫 Block User</button>
+                        <button id="btn-delete-chat" class="btn-danger" style="display: none;">🗑️ Delete Chat</button>
+                    </div>
+                </div>
+
+                <!-- MESSAGES CONTAINER -->
+                <div class="conv-messages-body" id="admin-messages-body">
+                    <div class="admin-empty-notice">
+                        <div class="notice-icon">💬</div>
+                        <p>Select a subscriber from the left inbox to view and reply to messages.</p>
+                    </div>
+                </div>
+
+                <!-- ADMIN VOICE RECORDING STATUS BAR -->
+                <div id="admin-recording-bar" class="recording-bar" style="display: none; margin: 0 14px 6px;">
+                    <span class="rec-dot">🔴</span>
+                    <span>Recording Admin Voice... <strong id="admin-rec-timer">00:00</strong></span>
+                    <button id="btn-admin-stop-rec" class="btn-stop-rec">SEND VOICE</button>
+                    <button id="btn-admin-cancel-rec" class="btn-cancel-rec">&times;</button>
+                </div>
+
+                <!-- QUICK REPLY CHIPS BAR (1-TAP REPLIES) -->
+                <div class="quick-replies-bar">
+                    <span class="bar-label">⚡ 1-TAP REPLIES:</span>
+                    <button class="quick-chip" data-text="VIP Signal Group Fee: $30/Month or $100 Lifetime Access. Payment via Crypto (USDT-TRC20) or Binance Pay. Reply 'BUY' to get payment details!">💎 VIP Fee Info</button>
+                    <button class="quick-chip" data-text="Our recommended trading broker with low spreads & fast withdrawals: https://exness.com (Use Partner Code for VIP perk)">📈 Broker Link</button>
+                    <button class="quick-chip" data-text="Payment Methods Accepted: USDT (TRC20), Binance Pay ID, EasyPaisa / JazzCash. Send screenshot after payment!">🚀 Payment Options</button>
+                    <button class="quick-chip" data-text="Trading involves financial risk. Never risk more than 2% of your capital per trade. Signals are for educational purposes.">⚠️ Risk Disclaimer</button>
+                </div>
+
+                <!-- REPLY INPUT FOOTER -->
+                <footer class="admin-chat-footer">
+                    <input type="file" id="admin-file-input" accept="image/*" style="display: none;">
+                    
+                    <button id="btn-admin-attach-image" class="btn-icon-input" title="Send Image to Subscriber" disabled>📷</button>
+                    <button id="btn-admin-record-voice" class="btn-icon-input" title="Send Voice Note to Subscriber" disabled>🎤</button>
+
+                    <input type="text" id="admin-reply-input" placeholder="Type reply to subscriber..." disabled autocomplete="off">
+                    <button id="btn-admin-send" class="btn-emerald" disabled>SEND REPLY</button>
+                </footer>
+            </section>
+        </main>
+    </div>
+
+    <!-- MASS BROADCAST MODAL -->
+    <div class="broadcast-modal" id="broadcast-modal">
+        <div class="broadcast-box">
+            <div class="modal-header">
+                <h3>📢 SEND MASS BROADCAST TO ALL USERS</h3>
+                <button id="btn-close-broadcast" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>This message will be sent instantly to <strong>ALL subscriber chat boxes</strong> simultaneously.</p>
+                <textarea id="broadcast-text-input" placeholder="Write announcement (e.g. Trading Session is starting in 10 minutes! Get ready for EUR/USD signals!)..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-send-broadcast" class="btn-gold">🚀 SEND BROADCAST NOW</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/admin.js"></script>
+</body>
+</html>
